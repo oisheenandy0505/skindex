@@ -2,6 +2,8 @@ import { useState } from 'react'
 import SkinConcerns from '../components/SkinConcerns.jsx'
 import Loader from '../components/Loader.jsx'
 
+const API = import.meta.env.VITE_API_URL || ''
+
 function ProductSlot({ index, product, onChange, onRemove, removable }) {
   return (
     <div className="card space-y-3">
@@ -59,7 +61,7 @@ export default function RoutineCheck() {
     setError(null)
     setResult(null)
     try {
-      const res = await fetch('/api/routine', {
+      const res = await fetch(`${API}/api/routine`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ products: filled, skin_concerns: concerns }),

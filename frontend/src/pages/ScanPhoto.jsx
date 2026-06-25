@@ -4,6 +4,8 @@ import SkinConcerns from '../components/SkinConcerns.jsx'
 import AnalysisResult from '../components/AnalysisResult.jsx'
 import Loader from '../components/Loader.jsx'
 
+const API = import.meta.env.VITE_API_URL || ''
+
 export default function ScanPhoto() {
   const [file, setFile]           = useState(null)
   const [preview, setPreview]     = useState(null)
@@ -42,7 +44,7 @@ export default function ScanPhoto() {
       formData.append('product_name', productName)
       formData.append('skin_concerns', JSON.stringify(concerns))
 
-      const res = await fetch('/api/scan', { method: 'POST', body: formData })
+      const res = await fetch(`${API}/api/scan`, { method: 'POST', body: formData })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Could not read this label.')
       setExtracted(data.extracted_ingredients)

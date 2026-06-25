@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import SkinConcerns from '../components/SkinConcerns.jsx'
 import Loader from '../components/Loader.jsx'
+const API = import.meta.env.VITE_API_URL || ''
 
 const CATEGORY_LABELS = {
   active_ingredients: 'Active Ingredients',
@@ -52,7 +53,7 @@ export default function Compare() {
     setError(null)
     setData(null)
     try {
-      const res = await fetch('/api/compare', {
+      const res = await fetch(`${API}/api/compare`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

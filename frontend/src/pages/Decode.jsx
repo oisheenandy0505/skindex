@@ -3,6 +3,8 @@ import SkinConcerns from '../components/SkinConcerns.jsx'
 import AnalysisResult from '../components/AnalysisResult.jsx'
 import Loader from '../components/Loader.jsx'
 
+const API = import.meta.env.VITE_API_URL || ''
+
 export default function Decode() {
   const [ingredients, setIngredients] = useState('')
   const [productName, setProductName] = useState('')
@@ -17,7 +19,7 @@ export default function Decode() {
     setError(null)
     setResult(null)
     try {
-      const res = await fetch('/api/decode', {
+      const res = await fetch(`${API}/api/decode`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ingredients, skin_concerns: concerns, product_name: productName }),
