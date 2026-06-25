@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #C4785A;
+    color: #FDF6F0;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink text-cream font-sans font-medium text-xs tracking-widest uppercase px-8 py-3.5 rounded-lg hover:bg-terra transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-blush text-terra font-sans font-medium text-xs tracking-widest uppercase px-6 py-3 rounded-lg hover:bg-terra hover:text-cream transition-colors duration-150;
+  }
+  .card {
+    @apply bg-white border border-border rounded-xl p-5;
+  }
+  .eyebrow {
+    @apply text-[0.62rem] font-semibold tracking-[0.14em] uppercase text-muted mb-2.5;
+  }
+  .input {
+    @apply w-full bg-white border border-border rounded-lg px-4 py-3 text-sm text-ink placeholder-muted/60 focus:outline-none focus:border-terra focus:ring-2 focus:ring-terra/10 transition-all;
+  }
+  .textarea {
+    @apply w-full bg-white border border-border rounded-lg px-4 py-3 text-sm text-ink placeholder-muted/60 focus:outline-none focus:border-terra focus:ring-2 focus:ring-terra/10 transition-all resize-none;
+  }
+  .pill-green  { @apply inline-flex items-center gap-1 bg-green-50 text-sage text-xs font-medium px-3 py-1 rounded-full; }
+  .pill-red    { @apply inline-flex items-center gap-1 bg-red-50 text-red-700 text-xs font-medium px-3 py-1 rounded-full; }
+  .pill-orange { @apply inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-xs font-medium px-3 py-1 rounded-full; }
+  .pill-blush  { @apply inline-flex items-center gap-1 bg-blush text-terra text-xs font-medium px-3 py-1 rounded-full; }
+  .section-label { @apply text-[0.68rem] font-semibold tracking-[0.14em] uppercase text-muted mb-1.5 mt-5 block; }
+}
